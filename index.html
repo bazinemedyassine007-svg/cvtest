@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Yassine Bazine — Personal Portfolio</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font & Space Grotesk for Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Load Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070709',
+            charcoal: '#0f1014',
+            slateMist: '#94a3b8',
+            silver: '#e2e8f0',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base dark cosmic aesthetic */
+    body {
+      background-color: #070709;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Subtle ribbed-glass texture overlay inspired by the user's reflection photo */
+    .ribbed-overlay {
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 5px
+      );
+      pointer-events: none;
+    }
+
+    /* Subtle animated starfield canvas */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle glowing nebula ambient light */
+    .nebula-glow {
+      background: radial-gradient(circle at 20% 25%, rgba(148, 163, 184, 0.09) 0%, transparent 45%),
+                  radial-gradient(circle at 80% 70%, rgba(100, 116, 139, 0.08) 0%, transparent 50%);
+    }
+
+    /* Glassmorphism utility */
+    .glass-card {
+      background: rgba(15, 16, 20, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-4px);
+    }
+
+    /* Fade-in reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle orbital ring animation */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orbit-spin {
+      animation: slowSpin 38s linear infinite;
+    }
+    .orbit-spin-reverse {
+      animation: slowSpin 52s linear infinite reverse;
+    }
+
+    /* Photo reflection sheen */
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0) 40%,
+        rgba(255, 255, 255, 0.05) 100%
+      );
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-slate-200 selection:text-black">
+
+  <!-- Background Starfield Canvas -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Subtle Ambient Nebula Glow & Ribbed Glass Texture -->
+  <div class="fixed inset-0 nebula-glow pointer-events-none z-0"></div>
+  <div class="fixed inset-0 ribbed-overlay pointer-events-none z-0"></div>
+
+  <!-- Minimalist Glassmorphism Navbar -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pt-4">
+    <nav class="max-w-6xl mx-auto rounded-2xl glass-card px-5 py-3.5 flex items-center justify-between shadow-2xl shadow-black/40">
+      <!-- Brand / Initials -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center font-display font-bold text-sm tracking-wider group-hover:bg-white group-hover:text-black transition-all duration-300">
+          MYB
+        </div>
+        <span class="font-display font-medium text-sm tracking-wide text-slate-200 hidden sm:inline">
+          Mohamed Yassine
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#journey" class="hover:text-white transition-colors">Journey</a>
+        <a href="#connect" class="hover:text-white transition-colors">Connect</a>
+      </div>
+
+      <!-- Status Pill -->
+      <div class="flex items-center gap-2.5 text-xs font-medium text-slate-300 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-slate-200 animate-pulse"></span>
+        <span>Sousse, TN</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10">
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Hero Text Column -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <!-- Cosmic Subtitle Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs uppercase tracking-[0.2em] text-slate-300">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-slate-200"></i>
+            <span>ATAST Member • Science & Tech</span>
+          </div>
+
+          <!-- Name Heading -->
+          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] text-white">
+            Mohamed Yassine
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-300 to-slate-500">
+              Bazine
+            </span>
+          </h1>
+
+          <!-- Tagline -->
+          <p class="text-base sm:text-lg text-slate-300 font-light max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            16-year-old Student • ATAST Member • Science &amp; Tech Enthusiast
+          </p>
+
+          <!-- Location & Quick Info -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm text-slate-400 pt-1">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-slate-300"></i>
+              Sousse, Tunisia
+            </span>
+            <span class="text-slate-600">•</span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-slate-300"></i>
+              Lycée Les Élites Sousse
+            </span>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+            <a href="#about" class="px-7 py-3.5 rounded-xl bg-white text-black font-medium text-sm hover:bg-slate-200 transition-all duration-300 shadow-lg shadow-white/10 inline-flex items-center gap-2">
+              Explore Profile
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#connect" class="px-7 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white font-medium text-sm hover:bg-white/10 transition-all duration-300 inline-flex items-center gap-2">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual / Photo Frame Column -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-72 sm:w-80 md:w-96 aspect-[3/4]">
+            <!-- Minimalist Geometric Orbit Rings -->
+            <div class="absolute -inset-6 rounded-full border border-white/10 orbit-spin pointer-events-none hidden sm:block">
+              <span class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-slate-300 shadow-[0_0_12px_rgba(226,232,240,0.9)]"></span>
+            </div>
+            <div class="absolute -inset-12 rounded-full border border-dashed border-white/5 orbit-spin-reverse pointer-events-none hidden sm:block"></div>
+
+            <!-- Monochrome Reflection Photo Frame -->
+            <div class="photo-frame relative w-full h-full rounded-3xl overflow-hidden glass-card border border-white/15 shadow-2xl shadow-black/80 group">
+              <!-- Placeholder ready for Mohamed's black-and-white reflection photo -->
+              <img
+                id="profile-photo"
+                src="https://placehold.co/600x800/0f1014/94a3b8?text=Drop+Your+B%26W+Photo+Here"
+                alt="Mohamed Yassine Bazine"
+                onerror="this.src='https://placehold.co/600x800/0f1014/e2e8f0?text=MYB'"
+                class="w-full h-full object-cover grayscale contrast-125 brightness-95 transition-transform duration-700 group-hover:scale-105"
+              />
+
+              <!-- Ribbed Glass Effect Overlay on Image -->
+              <div class="absolute inset-0 ribbed-overlay opacity-70"></div>
+
+              <!-- Bottom Caption Bar inside Frame -->
+              <div class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-black/95 via-black/60 to-transparent flex items-end justify-between">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-slate-400">Portrait</p>
+                  <p class="font-display font-medium text-sm text-white">Sousse, TN • 2026</p>
+                </div>
+                <label for="photo-upload" class="cursor-pointer px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-medium text-slate-200 backdrop-blur-md transition-colors">
+                  Upload Photo
+                </label>
+                <input id="photo-upload" type="file" accept="image/*" class="hidden" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+      <div class="max-w-6xl mx-auto reveal">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-slate-400 mb-3">01 / Introduction</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">About Me</h2>
+          </div>
+          <div class="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent hidden md:block ml-8 mb-3"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Narrative Bio Card -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-8 sm:p-10 space-y-6 transition-all duration-300">
+            <p class="text-lg sm:text-xl text-slate-200 leading-relaxed font-light">
+              I'm <strong class="font-medium text-white">Mohamed Yassine Bazine</strong>, a 16-year-old student based in <span class="text-white">Sousse, Tunisia</span>, driven by curiosity about how the universe works—from foundational mathematics and physics to modern technology.
+            </p>
+            <p class="text-slate-400 leading-relaxed">
+              Currently in <strong class="text-slate-200 font-medium">2ème année secondaire</strong> at <strong class="text-slate-200 font-medium">Lycée Les Élites Sousse</strong>, I balance rigorous academic study with hands-on scientific exploration. Over the past year, I have been an active member of <strong class="text-slate-200 font-medium">ATAST</strong> (Association Tunisienne pour l'Avenir des Sciences et de la Technologie), collaborating with peers on workshops, innovation projects, and science outreach.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">Analytical Thinking</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">STEM Innovation</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">Team Collaboration</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">Continuous Learning</span>
+            </div>
+          </div>
+
+          <!-- Quick Facts / Stats Grid -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+              <p class="font-display text-3xl sm:text-4xl font-bold text-white mb-1">16</p>
+              <p class="text-xs uppercase tracking-wider text-slate-400">Years Old</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+              <p class="font-display text-3xl sm:text-4xl font-bold text-white mb-1">1+ Yr</p>
+              <p class="text-xs uppercase tracking-wider text-slate-400">ATAST Member</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6 col-span-2 transition-all duration-300">
+              <div class="flex items-center gap-3 mb-2">
+                <i data-lucide="book-open" class="w-4 h-4 text-slate-300"></i>
+                <p class="text-xs uppercase tracking-wider text-slate-400">Current Level</p>
+              </div>
+              <p class="font-display text-lg font-medium text-white">2ème Année Secondaire</p>
+              <p class="text-sm text-slate-400 mt-1">Lycée Les Élites, Sousse</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERESTS & ACTIVITIES SECTION -->
+    <section id="journey" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+      <div class="max-w-6xl mx-auto reveal">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-slate-400 mb-3">02 / Focus Areas</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Interests &amp; Activities</h2>
+          </div>
+          <div class="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent hidden md:block ml-8 mb-3"></div>
+        </div>
+
+        <!-- 3-Column Feature Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Card 1: Academics -->
+          <div class="glass-card rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 group">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-white group-hover:text-black transition-all duration-300">
+                <i data-lucide="atom" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display text-xl font-semibold text-white mb-3">2ème Année Secondaire</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                Building a strong foundation in mathematics, physics, and scientific reasoning at Lycée Les Élites Sousse, preparing for advanced STEM challenges.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+              <span class="text-xs text-slate-300 bg-white/5 px-2.5 py-1 rounded-md">Math</span>
+              <span class="text-xs text-slate-300 bg-white/5 px-2.5 py-1 rounded-md">Physics</span>
+              <span class="text-xs text-slate-300 bg-white/5 px-2.5 py-1 rounded-md">Sciences</span>
+            </div>
+          </div>
+
+          <!-- Card 2: ATAST -->
+          <div class="glass-card rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 group">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-white group-hover:text-black transition-all duration-300">
+                <i data-lucide="orbit" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display text-xl font-semibold text-white mb-3">ATAST Membership</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                Over a year of active participation with the Association Tunisienne pour l'Avenir des Sciences et de la Technologie—learning through workshops, teamwork, and innovation.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+              <span class="text-xs text-slate-300 bg-white/5 px-2.5 py-1 rounded-md">Workshops</span>
+              <span class="text-xs text-slate-300 bg-white/5 px-2.5 py-1 rounded-md">Innovation</span>
+              <span class="text-xs text-slate-300 bg-white/5 px-2.5 py-1 rounded-md">Teamwork</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Location / Community -->
+          <div class="glass-card rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 group">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-white group-hover:text-black transition-all duration-300">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display text-xl font-semibold text-white mb-3">Sousse, Tunisia</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                Rooted in the vibrant coastal city of Sousse—exploring local youth science initiatives, connecting with curious minds, and developing projects with real-world impact.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+              <span class="text-xs text-slate-300 bg-white/5 px-2.5 py-1 rounded-md">Community</span>
+              <span class="text-xs text-slate-300 bg-white/5 px-2.5 py-1 rounded-md">Outreach</span>
+              <span class="text-xs text-slate-300 bg-white/5 px-2.5 py-1 rounded-md">35.82° N</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT / CONNECT SECTION -->
+    <section id="connect" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.25em] text-slate-400 mb-3">03 / Connect</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Let's Talk Science &amp; Ideas</h2>
+            </div>
+            <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+              Whether you're a fellow student, an ATAST member, or just want to collaborate on a tech or science project, feel free to send a message.
+            </p>
+
+            <!-- Social Links -->
+            <div class="pt-4 space-y-3">
+              <a href="#" onclick="showToast('Instagram link placeholder — add your handle!')" class="flex items-center justify-between p-4 rounded-2xl glass-card hover:bg-white/10 transition-all group">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="instagram" class="w-5 h-5 text-slate-300"></i>
+                  <span class="text-sm font-medium text-white">Instagram</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+              </a>
+              <a href="#" onclick="showToast('GitHub link placeholder — add your profile!')" class="flex items-center justify-between p-4 rounded-2xl glass-card hover:bg-white/10 transition-all group">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="github" class="w-5 h-5 text-slate-300"></i>
+                  <span class="text-sm font-medium text-white">GitHub</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+              </a>
+              <a href="#" onclick="showToast('Email placeholder — replace with your email!')" class="flex items-center justify-between p-4 rounded-2xl glass-card hover:bg-white/10 transition-all group">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="mail" class="w-5 h-5 text-slate-300"></i>
+                  <span class="text-sm font-medium text-white">Email</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Contact Form Column -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="glass-card rounded-3xl p-8 sm:p-10 space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                  <label for="name" class="text-xs uppercase tracking-wider text-slate-400">Your Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    required
+                    placeholder="e.g. Amine"
+                    class="w-full px-4 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-white/40 transition-colors"
+                  />
+                </div>
+                <div class="space-y-2">
+                  <label for="email" class="text-xs uppercase tracking-wider text-slate-400">Email Address</label>
+                  <input
+                    type="email"
+                    id="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full px-4 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-white/40 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label for="message" class="text-xs uppercase tracking-wider text-slate-400">Message</label>
+                <textarea
+                  id="message"
+                  rows="4"
+                  required
+                  placeholder="Write your message here..."
+                  class="w-full px-4 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-white/40 transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                id="submit-btn"
+                class="w-full py-4 rounded-xl bg-white text-black font-medium text-sm hover:bg-slate-200 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-white/10"
+              >
+                <span>Send Message</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="relative z-10 border-t border-white/5 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>© 2026 Mohamed Yassine Bazine. All rights reserved.</p>
+      <p class="flex items-center gap-2">
+        <span>Sousse, Tunisia</span>
+        <span>•</span>
+        <span>Built with curiosity</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Custom Toast Notification Box (No alert() used) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-card border border-white/20 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-slate-200"></i>
+      <span id="toast-message">Notification</span>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Subtle Starfield Canvas Animation
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      createStars();
+    }
+
+    function createStars() {
+      stars = [];
+      const count = Math.floor((canvas.width * canvas.height) / 14000);
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.2 + 0.3,
+          alpha: Math.random() * 0.6 + 0.2,
+          delta: (Math.random() * 0.008 + 0.002) * (Math.random() < 0.5 ? 1 : -1)
+        });
+      }
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const star of stars) {
+        star.alpha += star.delta;
+        if (star.alpha <= 0.1 || star.alpha >= 0.85) {
+          star.delta *= -1;
+        }
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(226, 232, 240, ${star.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawStars);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      drawStars();
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Allow user to preview their own reflection photo directly in the browser
+    const photoUpload = document.getElementById('photo-upload');
+    const profilePhoto = document.getElementById('profile-photo');
+    photoUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          profilePhoto.src = event.target.result;
+          showToast('Photo updated! Looking sharp.');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Toast notification helper
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // Interactive Contact Form Mockup
+    const contactForm = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+
+      // Button loading animation
+      const originalHTML = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Sending...</span>';
+
+      setTimeout(() => {
+        submitBtn.innerHTML = '<span>Message Sent!</span>';
+        submitBtn.classList.remove('bg-white', 'text-black');
+        submitBtn.classList.add('bg-slate-800', 'text-white', 'border', 'border-white/20');
+        showToast(`Thanks ${name || 'friend'}! Your message was sent.`);
+        contactForm.reset();
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHTML;
+          submitBtn.classList.remove('bg-slate-800', 'text-white', 'border', 'border-white/20');
+          submitBtn.classList.add('bg-white', 'text-black');
+          lucide.createIcons();
+        }, 2500);
+      }, 900);
+    });
+  </script>
+</body>
+</html>
